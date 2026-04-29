@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IsharaFlow | Custom Website Design & Digital Solutions</title>
+  <meta name="description" content="IsharaFlow builds stunning, affordable, conversion-focused websites. Custom web design, SEO, digital marketing, logo design, flyer & graphic design — built to scale your business." />
+  <meta name="keywords" content="custom website design, digital solutions, SEO, digital marketing, wedding cards, web development, logo design, flyer design, graphic design, IsharaFlow" />
+  <meta name="author" content="IsharaFlow" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://isharaflow.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="IsharaFlow | Custom Website Design & Digital Solutions" />
+  <meta property="og:description" content="We design websites that perform, convert, and grow with your business." />
+  <meta property="og:url" content="https://isharaflow.com/" />
+  <meta property="og:site_name" content="IsharaFlow" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IsharaFlow | Custom Website Design & Digital Solutions" />
+  <meta name="twitter:description" content="Stunning, affordable websites built to convert." />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Cabin:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<link rel="icon" href="img/favicon.png" type="image/png">
+  <style>
+    :root {
+      /* Logo orange replaces yellow throughout */
+      --orange: #E8451A;
+      --orange-light: #FF6B3D;
+      --orange-dark: #C43510;
+      --dark: #0D0F14;
+      --dark-2: #13161D;
+      --dark-3: #1A1E28;
+      --dark-4: #22273A;
+      --text-muted-custom: #8A8FA8;
+      --text-light: #C8CCDC;
+      --white: #FFFFFF;
+      --radius: 12px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--dark);
+      color: var(--text-light);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4,h5,h6,.font-display { font-family: 'Syne', sans-serif; font-weight: 700; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 10px; }
+
+    /* ══ LOADER ══ */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--dark);
+      z-index: 99999;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1.5rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* Phase 1: spinning icon (visible by default) */
+    .loader-icon-wrap {
+      position: relative; width: 110px; height: 66px;
+      transition: opacity 0.6s ease;
+    }
+    .loader-icon-wrap.fade-out { opacity: 0; }
+
+    .loader-svg { width: 110px; height: 66px; overflow: visible; }
+    .infinity-track {
+      fill: none; stroke: rgba(232,69,26,0.18); stroke-width: 5.5; stroke-linecap: round;
+    }
+    .infinity-glow {
+      fill: none; stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round;
+      stroke-dasharray: 230; stroke-dashoffset: 230;
+      animation: draw-inf 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(232,69,26,0.9));
+    }
+    @keyframes draw-inf {
+      0%   { stroke-dashoffset: 230; opacity: 1; }
+      65%  { stroke-dashoffset: 0;   opacity: 1; }
+      90%  { stroke-dashoffset: 0;   opacity: 0.2; }
+      100% { stroke-dashoffset: 230; opacity: 0; }
+    }
+    .loader-dot {
+      position: absolute; width: 13px; height: 13px;
+      background: var(--orange); border-radius: 50%;
+      box-shadow: 0 0 18px rgba(232,69,26,1), 0 0 36px rgba(232,69,26,0.5);
+      animation: dot-travel 1.8s ease-in-out infinite;
+    }
+    @keyframes dot-travel {
+      0%   { left: 12px; top: 33px; transform: translate(-50%,-50%) scale(1);   }
+      20%  { left: 22px; top: 10px; transform: translate(-50%,-50%) scale(0.8); }
+      40%  { left: 55px; top: 33px; transform: translate(-50%,-50%) scale(1.1); }
+      60%  { left: 88px; top: 56px; transform: translate(-50%,-50%) scale(0.8); }
+      80%  { left: 98px; top: 33px; transform: translate(-50%,-50%) scale(1.5); opacity: 0.6; }
+      90%  { left: 98px; top: 33px; transform: translate(-50%,-50%) scale(0.3); opacity: 0;   }
+      91%  { left: 12px; top: 33px; transform: translate(-50%,-50%) scale(0.3); opacity: 0;   }
+      100% { left: 12px; top: 33px; transform: translate(-50%,-50%) scale(1);   opacity: 1;   }
+    }
+
+    /* Phase 2: logo fades in after icon fades out */
+    .loader-logo-wrap {
+      position: absolute;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    .loader-logo-wrap.fade-in { opacity: 1; }
+    .loader-logo-wrap img { width: 220px; }
+
+    /* ══ THEME TOGGLE ══ */
+    #themeToggle {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-light); width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; transition: all 0.25s;
+      flex-shrink: 0;
+    }
+    #themeToggle:hover { background: rgba(232,69,26,0.15); border-color: var(--orange); color: var(--orange); }
+
+    /* ══ LIGHT MODE ══ */
+    body.light-mode {
+      --dark:   #F4F5F7;
+      --dark-2: #ECEEF2;
+      --dark-3: #FFFFFF;
+      --dark-4: #E8EAF0;
+      --text-muted-custom: #6B7280;
+      --text-light: #1F2937;
+      --white: #055075;
+    }
+    body.light-mode #loader { background: #F4F5F7; }
+    body.light-mode #mainNav { background: rgba(244,245,247,0.9); border-bottom-color: rgba(232,69,26,0.15); }
+    body.light-mode #mainNav.scrolled { background: rgba(244,245,247,0.98); }
+    body.light-mode .navbar-brand { color: var(--white) !important; }
+    body.light-mode .nav-link { color: #374151 !important; }
+    body.light-mode .nav-link:hover { color: var(--orange) !important; }
+	body.light-mode .infinity-glow {stroke: #055075;}
+	body.light-mode .infinity-track {stroke: rgb(5 80 117 / 16%);}
+	body.light-mode .hero-computer {filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.0)) drop-shadow(0 0 36px rgba(232, 69, 26, 0.15)) !important;}
+    body.light-mode #themeToggle { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); color: #374151; }
+    body.light-mode .hero-bg-overlay {
+      background: linear-gradient(135deg, rgb(255 245 243 / 69%) 0%, rgb(237 237 237 / 88%) 45%, rgb(234 225 221 / 43%) 80%, rgba(244, 245, 247, 0.5) 100%)
+    }
+    body.light-mode .hero-bg-glow {
+      background: radial-gradient(ellipse at 15% 45%, rgba(232,69,26,0.08) 0%, transparent 55%),
+                  radial-gradient(ellipse at 90% 85%, rgba(232,69,26,0.04) 0%, transparent 45%);
+    }
+    body.light-mode .hero-headline { color: #055075; }
+    body.light-mode .section-title { color: #055075; }
+    body.light-mode .service-card { background: #FFFFFF; border-color: rgba(0,0,0,0.07); }
+    body.light-mode .feature-item { background: #FFFFFF; border-color: rgba(0,0,0,0.07); }
+    body.light-mode .feature-item h5 { color: #055075; }
+    body.light-mode .testimonial-card { background: #FFFFFF; border-color: rgba(0,0,0,0.07); }
+    body.light-mode .testimonial-author strong { color: #055075; }
+    body.light-mode .contact-form-wrap { background: #FFFFFF; border-color: rgba(0,0,0,0.07); }
+    body.light-mode .form-control,
+    body.light-mode .form-select { background: #F4F5F7 !important; border-color: rgba(0,0,0,0.1) !important; color: #055075 !important; }
+    body.light-mode .form-control::placeholder { color: #9CA3AF !important; }
+    body.light-mode footer { background: #E8EAF0; border-top-color: rgba(0,0,0,0.08); }
+    body.light-mode .footer-copy { color: #6B7280; }
+    body.light-mode .footer-links a { color: #6B7280; }
+    body.light-mode ::-webkit-scrollbar-track { background: #F4F5F7; }
+    body.light-mode .navbar-logo-light { display: none; }
+    body.light-mode .navbar-logo-dark { display: inline !important; }
+    .navbar-logo-dark { display: none; }
+
+    /* ══ ANIMATIONS ══ */
+    .reveal { opacity: 0; transform: translateY(50px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.from-left  { transform: translateX(-50px); }
+    .reveal.from-right { transform: translateX(50px); }
+    .reveal.visible    { opacity: 1; transform: translate(0,0); }
+    .reveal-delay-1 { transition-delay:.1s; } .reveal-delay-2 { transition-delay:.2s; }
+    .reveal-delay-3 { transition-delay:.3s; } .reveal-delay-4 { transition-delay:.4s; }
+    .reveal-delay-5 { transition-delay:.5s; } .reveal-delay-6 { transition-delay:.6s; }
+
+    /* ══ NAVBAR ══ */
+    #mainNav {
+      background: rgba(13,15,20,0.85); backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(232,69,26,0.1);
+      transition: var(--transition); z-index: 1000;
+    }
+    #mainNav.scrolled { background: rgba(13,15,20,0.97); border-bottom-color: rgba(232,69,26,0.28); }
+    .navbar-brand {
+      font-family: 'Cabin', sans-serif; font-weight: 700; font-size: 1.35rem;
+      color: var(--white) !important; letter-spacing: 0px;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .navbar-brand .nav-logo-svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .navbar-brand span { color: var(--orange); }
+    .nav-link {
+      color: var(--text-light) !important; font-size: 0.875rem; font-weight: 400;
+      letter-spacing: 0.3px; padding: 0.5rem 0.85rem !important;
+      transition: color 0.25s; position: relative;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: 0; left: 0.85rem; right: 0.85rem;
+      height: 1.5px; background: var(--orange); transform: scaleX(0); transition: transform 0.3s ease;
+    }
+    .nav-link:hover { color: var(--orange) !important; }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .navbar-toggler { border-color: rgba(232,69,26,0.4); }
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(232,69,26,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+	.lightmode-logo{display:none;}
+	body.light-mode .lightmode-logo{display:unset;}
+	body.light-mode .darkmode-logo{display:none;}
+    /* ══ BUTTONS ══ */
+    .btn-orange {
+      background: var(--orange); color: #fff;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.875rem;
+      border: none; border-radius: 6px; padding: 0.6rem 1.4rem;
+      letter-spacing: 0.3px; transition: all 0.25s; white-space: nowrap;
+    }
+    .btn-orange:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,69,26,0.4); }
+    .btn-outline-light-custom {
+      background: transparent; color: var(--white);
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.875rem;
+      border: 1.5px solid rgba(255,255,255,0.25); border-radius: 6px; padding: 0.6rem 1.4rem; transition: all 0.25s;
+    }
+    .btn-outline-light-custom:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    /* ══ LABELS ══ */
+    .section-label {
+      font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--orange);
+      display: block; margin-bottom: 0.75rem;
+    }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; color: var(--white); margin-bottom: 1.25rem; }
+    .section-title .accent { color: var(--orange); }
+    .section-divider { width: 48px; height: 3px; background: var(--orange); border-radius: 2px; margin-bottom: 1.5rem; }
+
+    /* ══ HERO ══ */
+    #hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center; overflow: hidden; padding: 120px 0 80px;
+    }
+	/* 
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=1800&q=80');
+      background-size: cover; background-position: center top;
+    } */
+    .hero-bg-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,15,20,0.97) 0%, rgba(13,15,20,0.88) 45%, rgba(13,15,20,0.65) 80%, rgba(13,15,20,0.5) 100%);
+    }
+    .hero-bg-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 15% 45%, rgba(232,69,26,0.13) 0%, transparent 55%),
+                  radial-gradient(ellipse at 90% 85%, rgba(232,69,26,0.07) 0%, transparent 45%);
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-promo-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(232,69,26,0.12); border: 1px solid rgba(232,69,26,0.32);
+      border-radius: 100px; padding: 0.35rem 0.9rem;
+      font-size: 0.78rem; font-weight: 500; color: var(--orange); margin-bottom: 1.5rem;
+    }
+    .hero-headline {
+      font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.05;
+      color: var(--white); margin-bottom: 1.5rem; letter-spacing: -1.5px;
+    }
+    .hero-headline .accent { color: var(--orange); display: block; }
+    .hero-sub { font-size: 1.05rem; color: var(--text-muted-custom); max-width: 460px; margin-bottom: 2.25rem; line-height: 1.75; }
+    .hero-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .hero-stat-num span { color: var(--orange); }
+    .hero-stat-label { font-size: 0.78rem; color: var(--text-muted-custom); margin-top: 0.25rem; }
+    /* ══ HERO 3D SCENE ══ */
+    .hero-scene {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 900px;
+      cursor: none;
+    }
+    /* The tilt layer — JS drives rotateX/Y on this */
+    .hero-tilt-layer {
+      position: relative;
+      width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear;
+      will-change: transform;
+    }
+
+    /* Main computer image */
+    .hero-computer {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      filter: drop-shadow(0 40px 60px rgba(0,0,0,0.7)) drop-shadow(0 0 40px rgba(232,69,26,0.15));
+      transform: translateZ(0px);
+      transition: filter 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Floating floppy disks */
+    .hero-floppy {
+      position: absolute;
+      pointer-events: none;
+      transform-style: preserve-3d;
+    }
+    /* Pink floppy — top right */
+    .hero-floppy-pink {
+      width: clamp(70px, 10vw, 110px);
+      top: 2%; right: 4%;
+      transform: translateZ(60px) rotate(-18deg);
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.5));
+      animation: float-pink 4.2s ease-in-out infinite;
+    }
+    /* Orange floppy — middle left */
+    .hero-floppy-orange {
+      width: clamp(60px, 9vw, 95px);
+      top: 38%; left: 2%;
+      transform: translateZ(40px) rotate(12deg);
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+      animation: float-orange 3.8s ease-in-out infinite 0.6s;
+    }
+
+    @keyframes float-pink {
+      0%,100% { transform: translateZ(60px) rotate(-18deg) translateY(0px); }
+      50%      { transform: translateZ(60px) rotate(-14deg) translateY(-18px); }
+    }
+    @keyframes float-orange {
+      0%,100% { transform: translateZ(40px) rotate(12deg) translateY(0px); }
+      50%      { transform: translateZ(40px) rotate(16deg) translateY(-14px); }
+    }
+
+    /* Orange glow ground shadow */
+    .hero-scene-glow {
+      position: absolute;
+      bottom: -30px; left: 50%; transform: translateX(-50%);
+      width: 70%; height: 60px;
+      background: radial-gradient(ellipse, rgba(232,69,26,0.22) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Custom cursor dot */
+    .hero-cursor {
+      position: absolute;
+      width: 14px; height: 14px;
+      background: var(--orange);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.2s;
+      box-shadow: 0 0 16px rgba(232,69,26,0.7);
+    }
+    .hero-scene:hover .hero-cursor { opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 991.98px) {
+      .hero-scene { min-height: 300px; margin-top: 2.5rem; }
+      .hero-floppy-pink  { width: 70px; }
+      .hero-floppy-orange { width: 60px; }
+    }
+
+    /* ══ SERVICES ══ */
+    #services { background: var(--dark-2); padding: 100px 0; position: relative; }
+    .service-card {
+      background: var(--dark-3); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius); padding: 2rem; height: 100%;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(232,69,26,0.05) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .service-card:hover { border-color: rgba(232,69,26,0.3); transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.3); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 48px; height: 48px; background: rgba(232,69,26,0.12); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem; font-size: 1.3rem; color: var(--orange); transition: background 0.3s;
+    }
+    .service-card:hover .service-icon { background: rgba(232,69,26,0.2); }
+    .service-card h4 { font-size: 1.05rem; color: var(--white); margin-bottom: 0.6rem; }
+    .service-card p { font-size: 0.88rem; color: var(--text-muted-custom); line-height: 1.65; margin: 0; }
+
+    /* ══ PORTFOLIO ══ */
+    #portfolio { background: var(--dark); padding: 100px 0; }
+    .portfolio-card { border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer; height: 280px; }
+    .portfolio-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .portfolio-card:hover img { transform: scale(1.07); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+      padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .portfolio-tag { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-weight: 600; margin-bottom: 0.35rem; }
+    .portfolio-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fdfdfd; margin-bottom: 0.25rem; }
+    .portfolio-desc { font-size: 0.82rem; color: rgba(255,255,255,0.65); margin: 0; }
+
+    /* ══ WHY US ══ */
+    #why { background: var(--dark-2); padding: 100px 0; }
+    .why-left p { color: var(--text-muted-custom); line-height: 1.8; margin-bottom: 1.75rem; }
+    .discount-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(232,69,26,0.12); border: 1px solid rgba(232,69,26,0.3);
+      border-radius: 6px; padding: 0.55rem 1.1rem;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--orange);
+    }
+    .feature-item {
+      background: var(--dark-3); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius); padding: 1.4rem; height: 100%;
+      display: flex; gap: 1rem; align-items: flex-start; transition: var(--transition);
+    }
+    .feature-item:hover { border-color: rgba(232,69,26,0.25); transform: translateY(-3px); }
+    .feature-check {
+      width: 32px; height: 32px; min-width: 32px;
+      background: var(--orange); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 0.85rem; font-weight: 700; margin-top: 2px;
+    }
+    .feature-item h5 { font-size: 0.95rem; color: var(--white); margin-bottom: 0.35rem; }
+    .feature-item p { font-size: 0.83rem; color: var(--text-muted-custom); margin: 0; line-height: 1.55; }
+
+    /* ══ TESTIMONIALS ══ */
+    #testimonials { background: var(--dark); padding: 100px 0; }
+    .testimonial-card {
+      background: var(--dark-3); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius); padding: 2rem; height: 100%; transition: var(--transition);
+    }
+    .testimonial-card:hover { border-color: rgba(232,69,26,0.25); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .testimonial-stars { color: var(--orange); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .testimonial-quote { font-size: 0.95rem; color: var(--text-light); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+    .testimonial-author strong { display: block; font-family: 'Syne', sans-serif; font-weight: 700; color: var(--white); font-size: 0.95rem; }
+    .testimonial-author span { font-size: 0.8rem; color: var(--text-muted-custom); }
+
+    /* ══ CONTACT ══ */
+    #contact { background: var(--dark-2); padding: 100px 0; }
+    .contact-info-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+    .contact-info-icon {
+      width: 44px; height: 44px; min-width: 44px; background: rgba(232,69,26,0.12);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      color: var(--orange); font-size: 1.1rem;
+    }
+    .contact-info-item a { color: var(--text-light); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .contact-info-item a:hover { color: var(--orange); }
+    .contact-form-wrap { background: var(--dark-3); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2.5rem; }
+    .form-label { font-size: 0.82rem; font-weight: 500; color: var(--text-muted-custom); margin-bottom: 0.4rem; letter-spacing: 0.3px; }
+    .form-control,.form-select {
+      background: var(--dark-4) !important; border: 1px solid rgba(255,255,255,0.08) !important;
+      border-radius: 8px !important; color: var(--white) !important;
+      font-size: 0.9rem !important; padding: 0.7rem 1rem !important; transition: border-color 0.25s !important;
+    }
+    .form-control:focus,.form-select:focus { border-color: rgba(232,69,26,0.5) !important; box-shadow: 0 0 0 3px rgba(232,69,26,0.1) !important; outline: none !important; }
+    .form-control::placeholder { color: var(--text-muted-custom) !important; }
+    textarea.form-control { min-height: 110px; resize: vertical; }
+    /* ══ FOOTER ══ */
+    footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 60px 0 30px; }
+    .footer-brand { font-family: 'Cabin', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--white); display: flex; align-items: center; gap: 0.45rem; }
+    .footer-brand .footer-logo-svg { width: 28px; height: 28px; }
+    .footer-brand span { color: var(--orange); }
+    .footer-tagline { font-size: 0.85rem; color: var(--text-muted-custom); margin-top: 0.5rem; }
+    .footer-heading { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--orange); margin-bottom: 1.1rem; }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 0.55rem; }
+    .footer-links a { color: var(--text-muted-custom); font-size: 0.88rem; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-divider { border-color: rgba(255,255,255,0.06); margin: 2rem 0 1.25rem; }
+    .footer-copy { font-size: 0.82rem; color: var(--text-muted-custom); }
+    .footer-copy a { color: var(--orange); text-decoration: none; }
+	.split-links li {width: 50%; float: left;}
+    /* ══ BACK TO TOP ══ */
+    #backToTop {
+      position: fixed; bottom: 100px; right: 28px;
+      width: 46px; height: 46px; background: var(--orange);
+      border: none; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 999;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      box-shadow: 0 6px 20px rgba(232,69,26,0.45);
+    }
+    #backToTop.visible { opacity: 1; transform: translateY(0); }
+    #backToTop:hover { background: var(--orange-light); transform: translateY(-3px) !important; }
+
+    /* ══ WHATSAPP FLOATING BTN ══ */
+    #whatsappBtn {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 56px; height: 56px; background: #25D366;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.6rem; text-decoration: none;
+      z-index: 998; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      transition: transform 0.25s, box-shadow 0.25s;
+      animation: wa-pulse 3s ease-in-out infinite;
+    }
+    #whatsappBtn:hover { transform: scale(1.12) translateY(-3px); box-shadow: 0 12px 36px rgba(37,211,102,0.6); animation: none; }
+    @keyframes wa-pulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50% { box-shadow: 0 6px 36px rgba(37,211,102,0.7), 0 0 0 10px rgba(37,211,102,0.08); }
+    }
+    #whatsappBtn::before {
+      content: 'Chat with us!'; position: absolute; right: 66px;
+      background: #1EB754; color: #fff;
+      font-family: 'Syne', sans-serif; font-size: 0.77rem; font-weight: 600;
+      white-space: nowrap; padding: 0.3rem 0.8rem; border-radius: 6px;
+      opacity: 0; transition: opacity 0.2s; pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    #whatsappBtn:hover::before { opacity: 1; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width:991.98px) { .hero-sub { max-width: 100%; } .hero-image-wrap { margin-top: 3rem; } }
+    @media (max-width:767.98px) { #hero { padding: 100px 0 60px; } .hero-stats { gap: 1.75rem; } .contact-form-wrap { padding: 1.75rem; } }
+  </style>
+</head>
+<body>
+
+  <!-- ══ LOADER ══ -->
+  <div id="loader">
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;width:250px;height:100px;">
+      <!-- Phase 1: animated infinity icon -->
+      <div class="loader-icon-wrap" id="loaderIcon">
+        <svg class="loader-svg" viewBox="0 0 110 66" xmlns="http://www.w3.org/2000/svg">
+          <path class="infinity-track"
+            d="M28,33 C28,17 12,11 6,21 C0,31 10,53 28,42 C46,31 64,31 82,42 C100,53 110,31 104,21 C98,11 82,17 82,33 C82,49 98,55 104,45 C110,35 100,13 82,24 C64,35 46,35 28,24 C10,13 0,35 6,45 C12,55 28,49 28,33 Z"/>
+          <path class="infinity-glow"
+            d="M28,33 C28,17 12,11 6,21 C0,31 10,53 28,42 C46,31 64,31 82,42 C100,53 110,31 104,21 C98,11 82,17 82,33 C82,49 98,55 104,45 C110,35 100,13 82,24 C64,35 46,35 28,24 C10,13 0,35 6,45 C12,55 28,49 28,33 Z"/>
+        </svg>
+        <div class="loader-dot"></div>
+      </div>
+      <!-- Phase 2: logo fades in -->
+      <div class="loader-logo-wrap" id="loaderLogo">
+        <img src="img/ishara-logo-white.png" class="darkmode-logo" alt="IsharaFlow logo" />
+		<img src="img/ishara-logo.png" class="lightmode-logo" alt="IsharaFlow logo" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+	  <a class="navbar-brand" href="#home" aria-label="IsharaFlow Custom Website Design & Digital Solutions - Home">
+			<img src="img/ishara-logo-white.png" class="darkmode-logo" width="250" alt="IsharaFlow Custom Website Design & Digital Solutions logo" loading="lazy">
+			<img src="img/ishara-logo.png" class="lightmode-logo" width="250" alt="IsharaFlow Custom Website Design & Digital Solutions logo" loading="lazy">
+		</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 py-3 py-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why">Why Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0 d-flex align-items-center">
+            <button id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+              <i class="bi bi-moon-fill" id="themeIcon"></i>
+            </button>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="#contact" class="btn-orange px-4 py-2 rounded text-decoration-none d-inline-block">Get a Quote</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero" aria-label="Hero Section">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-content">
+      <div class="row align-items-center g-5">
+        <!-- LEFT -->
+        <div class="col-lg-6">
+          <div class="hero-promo-badge reveal from-left">
+            <i class="bi bi-lightning-fill"></i> 25% OFF — Limited Time Offer
+          </div>
+          <p class="section-label reveal from-left reveal-delay-1">CUSTOM</p>
+          <h1 class="hero-headline reveal from-left reveal-delay-2">
+            Website Design <span class="accent">that scales.</span>
+          </h1>
+          <p class="hero-sub reveal from-left reveal-delay-3">
+            Improve your business with a stunning, affordable website. Low prices, professional design — built to convert.
+          </p>
+          <div class="d-flex flex-wrap gap-3 reveal from-left reveal-delay-4">
+            <a href="#contact" class="btn-orange px-4 py-2 rounded text-decoration-none d-inline-flex align-items-center gap-2">
+              Start Your Project <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#portfolio" class="btn-outline-light-custom text-decoration-none d-inline-flex align-items-center gap-2">
+              View Our Work <i class="bi bi-play-circle"></i>
+            </a>
+          </div>
+          <div class="hero-stats reveal from-left reveal-delay-5">
+            <div><div class="hero-stat-num">150<span>+</span></div><div class="hero-stat-label">Projects</div></div>
+            <div><div class="hero-stat-num">98<span>%</span></div><div class="hero-stat-label">Happy Clients</div></div>
+            <div><div class="hero-stat-num">5<span>★</span></div><div class="hero-stat-label">Avg. Rating</div></div>
+          </div>
+        </div>
+        <!-- RIGHT — 3D parallax scene -->
+        <div class="col-lg-6">
+          <div class="hero-scene reveal from-right reveal-delay-2" id="heroScene">
+            <div class="hero-tilt-layer" id="heroTilt">
+              <!-- Floating pink floppy -->
+              <img src="img/ishara-banner-desktop-flopy-01.png"
+                   class="hero-floppy hero-floppy-pink"
+                   alt="Pink floppy disk" />
+              <!-- Floating orange floppy -->
+              <img src="img/ishara-banner-desktop-flopy-02.png"
+                   class="hero-floppy hero-floppy-orange"
+                   alt="Orange floppy disk" />
+              <!-- Main computer -->
+              <img src="img/ishara-banner-desktop.png"
+                   class="hero-computer"
+                   alt="IsharaFlow — Custom Website Design on multiple devices" />
+              <!-- Ground glow -->
+              <div class="hero-scene-glow"></div>
+            </div>
+            <!-- Cursor dot -->
+            <div class="hero-cursor" id="heroCursor"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section id="services" aria-label="Our Services">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-label">OUR SERVICES</span>
+        <h2 class="section-title">Everything you need to <span class="accent">go live.</span></h2>
+        <div class="section-divider mx-auto"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-1">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-code-slash"></i></div>
+            <h4>Website — Static &amp; Dynamic</h4>
+            <p>Pixel-perfect websites built with modern stacks for any business need.</p>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-2">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-suit-heart"></i></div>
+            <h4>Digital Wedding Cards</h4>
+            <p>Beautiful, shareable digital invitations that delight your guests.</p>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-3">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-shield-check"></i></div>
+            <h4>Website Maintenance</h4>
+            <p>Keep your site fast, secure and updated — we handle the heavy lifting.</p>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-4">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-search"></i></div>
+            <h4>Search Engine Optimization</h4>
+            <p>Rank higher on Google with on-page SEO and technical optimisation.</p>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-5">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-megaphone"></i></div>
+            <h4>Digital Marketing</h4>
+            <p>Targeted campaigns across social, ads and email to grow your reach.</p>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-6">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-phone"></i></div>
+            <h4>Mobile-First Design</h4>
+            <p>Responsive layouts that look stunning on every screen size.</p>
+          </article>
+        </div>
+        <!-- NEW: Logo Design -->
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-1">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-vector-pen"></i></div>
+            <h4>Logo Design</h4>
+            <p>Distinctive, memorable brand marks crafted to make your business unforgettable.</p>
+          </article>
+        </div>
+        <!-- NEW: Flyer Design -->
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-2">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-file-earmark-image"></i></div>
+            <h4>Flyer &amp; Print Design</h4>
+            <p>Eye-catching flyers, brochures, and print materials for every campaign.</p>
+          </article>
+        </div>
+        <!-- NEW: Graphic Design -->
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-3">
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-palette"></i></div>
+            <h4>Graphic Design</h4>
+            <p>Creative visuals — social media posts, banners, presentations, and more.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PORTFOLIO ══ -->
+  <section id="portfolio" aria-label="Our Portfolio">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-label">PORTFOLIO</span>
+        <h2 class="section-title">Recent <span class="accent">work.</span></h2>
+        <div class="section-divider mx-auto"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal reveal-delay-1">
+          <div class="portfolio-card">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80" alt="Creative Studio web design" loading="lazy" />
+            <div class="portfolio-overlay">
+              <p class="portfolio-tag">WEB DESIGN</p>
+              <h3 class="portfolio-title">Creative Studio</h3>
+              <p class="portfolio-desc">A vibrant brand site with bold gradients and 3D motion.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-2">
+          <div class="portfolio-card">
+            <img src="img/ishara-flow-digital-wedding-card.jpg?w=600&q=80" alt="Royal Wedding Invite digital card" loading="lazy" />
+            <div class="portfolio-overlay">
+              <p class="portfolio-tag">DIGITAL CARD</p>
+              <h3 class="portfolio-title">Royal Wedding Invite</h3>
+              <p class="portfolio-desc">Elegant digital invitation experience.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-3">
+          <div class="portfolio-card">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Modern E-commerce" loading="lazy" />
+            <div class="portfolio-overlay">
+              <p class="portfolio-tag">SHOPIFY</p>
+              <h3 class="portfolio-title">Modern E-commerce</h3>
+              <p class="portfolio-desc">Conversion-focused storefront with clean UI.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Logo design -->
+        <div class="col-md-4 reveal reveal-delay-1">
+          <div class="portfolio-card">
+            <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80" alt="Brand Logo Design" loading="lazy" />
+            <div class="portfolio-overlay">
+              <p class="portfolio-tag">LOGO DESIGN</p>
+              <h3 class="portfolio-title">Brand Identity</h3>
+              <p class="portfolio-desc">Striking logo systems for bold brand presence.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Flyer design -->
+        <div class="col-md-4 reveal reveal-delay-2">
+          <div class="portfolio-card">
+            <img src="https://images.unsplash.com/photo-1586717799252-bd134ad00e26?w=600&q=80" alt="Event Flyer Design" loading="lazy" />
+            <div class="portfolio-overlay">
+              <p class="portfolio-tag">FLYER DESIGN</p>
+              <h3 class="portfolio-title">Event Promotions</h3>
+              <p class="portfolio-desc">High-impact print and digital flyer designs.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Graphic design -->
+        <div class="col-md-4 reveal reveal-delay-3">
+          <div class="portfolio-card">
+            <img src="img/ishara-flow-graphic-design.jpg?w=600&q=80" alt="Graphic Design social media" loading="lazy" />
+            <div class="portfolio-overlay">
+              <p class="portfolio-tag">GRAPHIC DESIGN</p>
+              <h3 class="portfolio-title">Social Creatives</h3>
+              <p class="portfolio-desc">Scroll-stopping visuals for social media campaigns.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WHY US ══ -->
+  <section id="why" aria-label="Why Choose IsharaFlow">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5 reveal from-left">
+          <span class="section-label">WHY WE ARE?</span>
+          <h2 class="section-title">Built different. <span class="accent">Built for you.</span></h2>
+          <div class="section-divider"></div>
+          <p class="why-left">
+            We blend stunning design with rock-solid engineering, so your website doesn't just look great — it performs, converts, and grows with your business.
+          </p>
+          <div class="discount-pill"><i class="bi bi-tag-fill"></i> 25% OFF on your first project</div>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6 reveal reveal-delay-1"><div class="feature-item"><div class="feature-check"><i class="bi bi-check-lg"></i></div><div><h5>Fully Responsive</h5><p>Looks flawless on phones, tablets and desktops.</p></div></div></div>
+            <div class="col-sm-6 reveal reveal-delay-2"><div class="feature-item"><div class="feature-check"><i class="bi bi-check-lg"></i></div><div><h5>Dynamic Forms</h5><p>Capture leads with smart, validated fields.</p></div></div></div>
+            <div class="col-sm-6 reveal reveal-delay-3"><div class="feature-item"><div class="feature-check"><i class="bi bi-check-lg"></i></div><div><h5>SEO Friendly</h5><p>Built to rank — semantic HTML &amp; fast load times.</p></div></div></div>
+            <div class="col-sm-6 reveal reveal-delay-4"><div class="feature-item"><div class="feature-check"><i class="bi bi-check-lg"></i></div><div><h5>Clean Coding</h5><p>Maintainable, well-structured, future-proof code.</p></div></div></div>
+            <div class="col-sm-6 reveal reveal-delay-5"><div class="feature-item"><div class="feature-check"><i class="bi bi-check-lg"></i></div><div><h5>Attractive Designing</h5><p>Modern aesthetics tuned to your brand.</p></div></div></div>
+            <div class="col-sm-6 reveal reveal-delay-6"><div class="feature-item"><div class="feature-check"><i class="bi bi-check-lg"></i></div><div><h5>Dedicated Support</h5><p>We're here long after launch day.</p></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section id="testimonials" aria-label="Client Testimonials">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-label">TESTIMONIALS</span>
+        <h2 class="section-title">Loved by <span class="accent">our clients.</span></h2>
+        <div class="section-divider mx-auto"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal reveal-delay-1">
+          <article class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"IsharaFlow transformed our online presence. Sales jumped 60% in three months — and the site looks gorgeous!"</p>
+            <div class="testimonial-author"><strong>Priya Sharma</strong><span>Boutique Owner</span></div>
+          </article>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-2">
+          <article class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"The digital wedding cards were a hit with every couple. Beautifully designed, perfectly delivered."</p>
+            <div class="testimonial-author"><strong>Rahul Verma</strong><span>Wedding Planner</span></div>
+          </article>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-3">
+          <article class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"Fast, professional and genuinely creative. Our SEO rankings improved within weeks of launch."</p>
+            <div class="testimonial-author"><strong>Anjali Nair</strong><span>Startup Founder</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact" aria-label="Contact IsharaFlow">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5 reveal from-left">
+          <span class="section-label">CONTACT</span>
+          <h2 class="section-title">Let's bring your <span class="accent">idea to life.</span></h2>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-muted-custom);line-height:1.8;margin-bottom:2rem;">Tell us about your project and we'll respond within 24 hours with a personalised plan and quote.</p>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div><small style="font-size:.72rem;letter-spacing:2px;color:var(--orange);text-transform:uppercase;font-weight:600">CALL US</small><br/><a href="tel:+919807222751">+91 9807 222 751</a></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div><small style="font-size:.72rem;letter-spacing:2px;color:var(--orange);text-transform:uppercase;font-weight:600">EMAIL US</small><br/><a href="mailto:isharaflow@gmail.com">isharaflow@gmail.com</a></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon" style="background:rgba(37,211,102,0.12);color:#25D366;"><i class="bi bi-whatsapp"></i></div>
+            <div><small style="font-size:.72rem;letter-spacing:2px;color:#25D366;text-transform:uppercase;font-weight:600">WHATSAPP</small><br/><a href="https://wa.me/919807222751" target="_blank" rel="noopener">+91 9807 222 751</a></div>
+          </div>
+        </div>
+        <div class="col-lg-7 reveal from-right reveal-delay-2">
+          <div class="contact-form-wrap">
+            <form action="#" method="post" novalidate>
+              <div class="mb-3"><label for="contactName" class="form-label">Your name</label><input type="text" id="contactName" name="name" class="form-control" placeholder="Jane Doe" required autocomplete="name" /></div>
+              <div class="mb-3"><label for="contactEmail" class="form-label">Email address</label><input type="email" id="contactEmail" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email" /></div>
+              <div class="mb-3"><label for="contactInterest" class="form-label">Interested in</label><input type="text" id="contactInterest" name="interest" class="form-control" placeholder="Website, logo, wedding card, flyer, graphic design…" /></div>
+              <div class="mb-4"><label for="contactDetails" class="form-label">Project details</label><textarea id="contactDetails" name="details" class="form-control" placeholder="Tell us about your project…" required></textarea></div>
+              <button type="submit" class="btn-orange w-100 py-3 d-flex align-items-center justify-content-center gap-2 rounded">
+                Send Message <i class="bi bi-send-fill"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="footer-brand">
+			   <a class="navbar-brand" href="#home" aria-label="IsharaFlow Custom Website Design &amp; Digital Solutions - Home">
+					<img src="img/ishara-logo-white.png" class="darkmode-logo" width="200" alt="IsharaFlow Custom Website Design &amp; Digital Solutions logo" loading="lazy">
+					<img src="img/ishara-logo.png" class="lightmode-logo" width="200" alt="IsharaFlow Custom Website Design &amp; Digital Solutions logo" loading="lazy">
+				</a>
+			</div>
+          </div>
+          <p class="footer-tagline">Where your ideas go live.</p>
+          <p style="font-size:.85rem;color:var(--text-muted-custom);margin-top:.75rem;line-height:1.7;">We design, develop, and deliver websites, logos, flyers and graphics that perform — with care, precision, and a passion for great digital experiences.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 offset-lg-1">
+          <h3 class="footer-heading">Services</h3>
+          <ul class="footer-links split-links">
+            <li><a href="#services">Web Design</a></li>
+            <li><a href="#services">Digital Cards</a></li>
+            <li><a href="#services">Logo Design</a></li>
+            <li><a href="#services">Flyer Design</a></li>
+            <li><a href="#services">Graphic Design</a></li>
+            <li><a href="#services">SEO</a></li>
+            <li><a href="#services">Digital Marketing</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="tel:+919807222751"><i class="bi bi-telephone me-2"></i>+91 9807 222 751</a></li>
+            <li><a href="mailto:isharaflow@gmail.com"><i class="bi bi-envelope me-2"></i>isharaflow@gmail.com</a></li>
+            <li><a href="https://wa.me/919807222751" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2" style="color:#25D366;"></i>WhatsApp Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <p class="footer-copy mb-0">© 2026 <a href="#hero">IsharaFlow</a>. All rights reserved.</p>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links d-flex gap-3 mb-0" style="flex-direction:row;">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" aria-label="Back to top"><i class="bi bi-chevron-up"></i></button>
+
+  <!-- WhatsApp Float Button -->
+  <a id="whatsappBtn"
+     href="https://wa.me/919807222751?text=Hi%20IsharaFlow!%20I'm%20interested%20in%20your%20services."
+     target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ══ LOADER: icon → logo → page ══
+    window.addEventListener('load', () => {
+      const loaderIcon = document.getElementById('loaderIcon');
+      const loaderLogo = document.getElementById('loaderLogo');
+      const loader     = document.getElementById('loader');
+
+      // After ~1.6s: fade out the spinning icon
+      setTimeout(() => {
+        loaderIcon.classList.add('fade-out');
+        // Slightly after icon starts fading: fade in the logo
+        setTimeout(() => {
+          loaderLogo.classList.add('fade-in');
+          // After logo is visible for ~900ms: fade out entire loader
+          setTimeout(() => {
+            loader.classList.add('hidden');
+          }, 900);
+        }, 400);
+      }, 1600);
+    });
+
+    // ══ THEME TOGGLE ══
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon   = document.getElementById('themeIcon');
+    const savedTheme  = localStorage.getItem('isharaflow-theme');
+    if (savedTheme === 'light') applyLight();
+
+    themeToggle.addEventListener('click', () => {
+      if (document.body.classList.contains('light-mode')) {
+        document.body.classList.remove('light-mode');
+        themeIcon.className = 'bi bi-moon-fill';
+        localStorage.setItem('isharaflow-theme', 'dark');
+      } else {
+        applyLight();
+        localStorage.setItem('isharaflow-theme', 'light');
+      }
+    });
+
+    function applyLight() {
+      document.body.classList.add('light-mode');
+      themeIcon.className = 'bi bi-sun-fill';
+    }
+
+    // ══ STICKY NAV ══
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+    // ══ SCROLL REVEAL ══
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ══ BACK TO TOP ══
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => { btn.classList.toggle('visible', window.scrollY > 400); }, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ══ HERO 3D TILT ══
+    (function() {
+      const scene   = document.getElementById('heroScene');
+      const tilt    = document.getElementById('heroTilt');
+      const cursor  = document.getElementById('heroCursor');
+      if (!scene) return;
+
+      const MAX_TILT = 14; // degrees
+      let rafId = null;
+      let targetRX = 0, targetRY = 0;
+      let currentRX = 0, currentRY = 0;
+
+      scene.addEventListener('mousemove', (e) => {
+        const rect = scene.getBoundingClientRect();
+        const cx = rect.left + rect.width  / 2;
+        const cy = rect.top  + rect.height / 2;
+        const dx = (e.clientX - cx) / (rect.width  / 2);  // -1 … 1
+        const dy = (e.clientY - cy) / (rect.height / 2);  // -1 … 1
+        targetRY =  dx * MAX_TILT;
+        targetRX = -dy * MAX_TILT;
+
+        // Move custom cursor
+        cursor.style.left = (e.clientX - rect.left) + 'px';
+        cursor.style.top  = (e.clientY - rect.top)  + 'px';
+
+        if (!rafId) rafId = requestAnimationFrame(animateTilt);
+      });
+
+      scene.addEventListener('mouseleave', () => {
+        targetRX = 0; targetRY = 0;
+        if (!rafId) rafId = requestAnimationFrame(animateTilt);
+      });
+
+      function animateTilt() {
+        currentRX += (targetRX - currentRX) * 0.12;
+        currentRY += (targetRY - currentRY) * 0.12;
+        tilt.style.transform = `rotateX(${currentRX.toFixed(2)}deg) rotateY(${currentRY.toFixed(2)}deg)`;
+
+        // Keep animating if not settled
+        if (Math.abs(targetRX - currentRX) > 0.05 || Math.abs(targetRY - currentRY) > 0.05) {
+          rafId = requestAnimationFrame(animateTilt);
+        } else {
+          rafId = null;
+        }
+      }
+
+      // Touch support — gentle tilt on touch devices using device orientation
+      if (window.DeviceOrientationEvent) {
+        window.addEventListener('deviceorientation', (e) => {
+          const gamma = Math.max(-30, Math.min(30, e.gamma || 0)); // L-R
+          const beta  = Math.max(-30, Math.min(30, (e.beta  || 0) - 45)); // F-B
+          targetRY =  (gamma / 30) * MAX_TILT * 0.5;
+          targetRX = -(beta  / 30) * MAX_TILT * 0.5;
+          if (!rafId) rafId = requestAnimationFrame(animateTilt);
+        });
+      }
+    })();
+    document.querySelectorAll('#navMenu .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const c = bootstrap.Collapse.getInstance(document.getElementById('navMenu'));
+        if (c) c.hide();
+      });
+    });
+  </script>
+</body>
+</html>
