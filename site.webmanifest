@@ -1,0 +1,23 @@
+{
+  "name": "IsharaFlow | Custom Website Design & Digital Solutions",
+  "short_name": "IsharaFlow",
+  "description": "IsharaFlow builds stunning, affordable, conversion-focused websites, SEO, digital marketing, logo and graphic design.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0D0F14",
+  "theme_color": "#0D0F14",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "img/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
