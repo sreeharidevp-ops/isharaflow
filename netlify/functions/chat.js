@@ -1,40 +1,46 @@
-// File location in your project: /api/chat.js
+// File location in your project: netlify/functions/chat.js
 //
 // SETUP:
-// 1. Create a folder called "api" in the root of your website's project
-//    (same level as your index.html / package.json) if you don't have one.
-// 2. Save this file inside it as: api/chat.js  (overwrite the old Anthropic version)
-// 3. Get a free API key at https://aistudio.google.com -> "Get API key"
-// 4. In your Vercel project settings -> Environment Variables, add:
-//      Name:  GEMINI_API_KEY
+// 1. Get a free API key at https://aistudio.google.com -> "Get API key"
+// 2. In your Netlify site settings -> Environment variables, add:
+//      Key:   GEMINI_API_KEY
 //      Value: <your key, starts with AIza...>
 //    NEVER paste this key in chat, commit it to GitHub, or put it in
-//    frontend code. Only ever paste it into Vercel's env variable field.
-// 5. Commit + push / redeploy. Vercel turns this into a live endpoint at:
-//      https://isharaflow.com/api/chat
-// 6. In isharaflow-chat-widget.html, set:
-//      const API_ENDPOINT = "https://isharaflow.com/api/chat";
+//    frontend code. Only ever paste it into Netlify's environment variable field.
+// 3. Commit + push / redeploy. Netlify turns this into a live endpoint at:
+//      https://isharaflow.com/.netlify/functions/chat
+// 4. In isharaflow-chat-widget.html, set:
+//      const API_ENDPOINT = "https://isharaflow.com/.netlify/functions/chat";
 //
 // This uses Gemini 2.5 Flash on the free tier (no cost, rate-limited).
 
-export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
-
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+export default async (req, context) => {
+  const corsHeaders = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
 
   if (req.method === "OPTIONS") {
-    return res.status(200).end();
+    return new Response(null, { status: 200, headers: corsHeaders });
+  }
+
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
+      headers: { "Content-Type": "application/json", ...corsHeaders },
+    });
   }
 
   try {
-    const { system, messages } = req.body;
+    const body = await req.json();
+    const { system, messages } = body;
 
     if (!messages || !Array.isArray(messages)) {
-      return res.status(400).json({ error: "Missing or invalid 'messages'" });
+      return new Response(
+        JSON.stringify({ error: "Missing or invalid 'messages'" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
     }
 
     // Gemini uses "user"/"model" roles (not "user"/"assistant"), and takes
@@ -68,7 +74,10 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       console.error("Gemini API error:", data);
-      return res.status(response.status).json({ error: data });
+      return new Response(JSON.stringify({ error: data }), {
+        status: response.status,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
     }
 
     // Translate Gemini's response shape back into the same shape the
@@ -78,11 +87,15 @@ export default async function handler(req, res) {
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
       "Sorry, I couldn't generate a response. Please try WhatsApp at +91 8907 222 751.";
 
-    return res.status(200).json({
-      content: [{ type: "text", text: replyText }],
-    });
+    return new Response(
+      JSON.stringify({ content: [{ type: "text", text: replyText }] }),
+      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
+    );
   } catch (err) {
     console.error("Proxy error:", err);
-    return res.status(500).json({ error: "Internal server error" });
+    return new Response(JSON.stringify({ error: "Internal server error" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json", ...corsHeaders },
+    });
   }
-}
+};
