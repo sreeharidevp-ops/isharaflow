@@ -56,6 +56,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Cabin:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.min.css" />
+  <style>
+    .footer-social-link:hover { background: var(--orange) !important; color: #fff !important; transform: translateY(-2px); }
+  </style>
 
   <!-- ══ FIX: prevent initial-load horizontal overflow/shift caused by ══ -->
   <!-- ══ scroll-reveal transforms (.reveal / .from-left / .from-right) ══ -->
@@ -80,6 +83,10 @@
       "addressCountry": "IN"
     },
     "areaServed": "IN",
+    "sameAs": [
+      "https://www.instagram.com/isharaflow",
+      "https://youtube.com/@isharaflow"
+    ],
     "makesOffer": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Website Design" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Search Engine Optimization (SEO)" } },
@@ -716,6 +723,14 @@
           </div>
           <p class="footer-tagline">Where your ideas go live.</p>
           <p style="font-size:.85rem;color:var(--text-muted-custom);margin-top:.75rem;line-height:1.7;">We design, develop, and deliver websites, logos, flyers and graphics that perform — with care, precision, and a passion for great digital experiences.</p>
+          <div class="footer-social d-flex gap-2" style="margin-top:1.25rem;">
+            <a href="https://www.instagram.com/isharaflow?igsi=ZjVkbHd1ZGpmZ3Rk" target="_blank" rel="noopener noreferrer" aria-label="IsharaFlow on Instagram" class="footer-social-link" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,0.06);color:var(--text-muted-custom);font-size:1.05rem;transition:all .25s ease;">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://youtube.com/@isharaflow?si=UFqUqt_NxXsmiQwz" target="_blank" rel="noopener noreferrer" aria-label="IsharaFlow on YouTube" class="footer-social-link" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,0.06);color:var(--text-muted-custom);font-size:1.05rem;transition:all .25s ease;">
+              <i class="bi bi-youtube"></i>
+            </a>
+          </div>
         </div>
         <div class="col-sm-6 col-lg-3 offset-lg-1">
           <h3 class="footer-heading">Services</h3>
