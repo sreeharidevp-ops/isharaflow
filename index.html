@@ -56,8 +56,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Cabin:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.min.css" />
+
   <style>
-    .footer-social-link:hover { background: var(--orange) !important; color: #fff !important; transform: translateY(-2px); }
+    .pricing-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1;
+      margin: 0.5rem 0 0.75rem;
+      color: var(--orange, #ff6b1a);
+    }
+    .pricing-price .pricing-currency {
+      font-size: 1.2rem;
+      font-weight: 600;
+      vertical-align: top;
+      margin-right: 2px;
+      opacity: 0.85;
+    }
+    .pricing-price-custom {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--orange, #ff6b1a);
+    }
+    .contact-form-wrap.form-highlight {
+      animation: formPulse 1.4s ease;
+    }
+    @keyframes formPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255,107,26,0.55); }
+      70%  { box-shadow: 0 0 0 14px rgba(255,107,26,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,107,26,0); }
+    }
   </style>
 
   <!-- ══ FIX: prevent initial-load horizontal overflow/shift caused by ══ -->
@@ -83,10 +111,6 @@
       "addressCountry": "IN"
     },
     "areaServed": "IN",
-    "sameAs": [
-      "https://www.instagram.com/isharaflow",
-      "https://youtube.com/@isharaflow"
-    ],
     "makesOffer": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Website Design" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Search Engine Optimization (SEO)" } },
@@ -162,18 +186,27 @@
         "@type": "Offer",
         "name": "Basic Plan",
         "description": "For individuals & small businesses — up to 5 pages, custom responsive design, contact form, WhatsApp integration, basic SEO and speed optimization.",
+        "price": "14999",
+        "priceCurrency": "INR",
         "url": "https://isharaflow.com/#pricing"
       },
       {
         "@type": "Offer",
         "name": "Gold Plan",
         "description": "For growing businesses — up to 10 pages, premium UI/UX, advanced SEO, advanced animations, analytics setup and 1 month free support.",
+        "price": "24999",
+        "priceCurrency": "INR",
         "url": "https://isharaflow.com/#pricing"
       },
       {
         "@type": "Offer",
         "name": "Premium Plan",
         "description": "For businesses requiring advanced solutions — custom pages, admin panel/CMS, database & API integration, advanced SEO and security setup.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "description": "Based on your requirements",
+          "priceCurrency": "INR"
+        },
         "url": "https://isharaflow.com/#pricing"
       }
     ]
@@ -584,6 +617,7 @@
         <div class="col-lg-4 reveal reveal-delay-1">
           <div class="pricing-card">
             <h3 class="pricing-name">BASIC</h3>
+            <p class="pricing-price"><span class="pricing-currency">₹</span>14,999</p>
             <p class="pricing-audience">For individuals &amp; small businesses</p>
             <ul class="pricing-features">
               <li><i class="bi bi-check-lg"></i> Up to 5 Pages</li>
@@ -598,13 +632,14 @@
               <li><i class="bi bi-check-lg"></i> Basic Deployment Support</li>
               <li><i class="bi bi-check-lg"></i> 1 Revision Round</li>
             </ul>
-            <a href="#contact" class="pricing-cta btn-outline-light-custom">Get Started</a>
+            <a href="#contact" class="pricing-cta btn-outline-light-custom js-choose-plan" data-plan="Basic" data-price="₹14,999">Get Started</a>
           </div>
         </div>
         <div class="col-lg-4 reveal reveal-delay-2">
           <div class="pricing-card featured">
             <span class="pricing-badge">Most Popular</span>
             <h3 class="pricing-name">GOLD <i class="bi bi-star-fill" style="font-size:0.85rem;"></i></h3>
+            <p class="pricing-price"><span class="pricing-currency">₹</span>24,999</p>
             <p class="pricing-audience">For growing businesses</p>
             <p class="pricing-includes">Everything in Basic, plus:</p>
             <ul class="pricing-features">
@@ -619,12 +654,13 @@
               <li><i class="bi bi-check-lg"></i> 3 Revision Rounds</li>
               <li><i class="bi bi-check-lg"></i> 1 Month Free Support</li>
             </ul>
-            <a href="#contact" class="pricing-cta btn-orange">Choose Gold</a>
+            <a href="#contact" class="pricing-cta btn-orange js-choose-plan" data-plan="Gold" data-price="₹24,999">Choose Gold</a>
           </div>
         </div>
         <div class="col-lg-4 reveal reveal-delay-3">
           <div class="pricing-card">
             <h3 class="pricing-name">PREMIUM</h3>
+            <p class="pricing-price pricing-price-custom">Based on your requirements</p>
             <p class="pricing-audience">For businesses requiring advanced solutions</p>
             <p class="pricing-includes">Everything in Gold, plus:</p>
             <ul class="pricing-features">
@@ -641,7 +677,7 @@
               <li><i class="bi bi-check-lg"></i> 5 Revision Rounds</li>
               <li><i class="bi bi-check-lg"></i> 3 Months Free Support</li>
             </ul>
-            <a href="#contact" class="pricing-cta btn-outline-light-custom">Contact Us</a>
+            <a href="#contact" class="pricing-cta btn-outline-light-custom js-choose-plan" data-plan="Premium" data-price="Custom Quote">Contact Us</a>
           </div>
         </div>
       </div>
@@ -691,7 +727,15 @@
 				<label for="contactInterest" class="form-label">Interested in</label>
 				<input type="text" id="contactInterest" name="entry.1153981614" class="form-control" placeholder="Website, logo, wedding card, flyer, graphic design…">
 			  </div>
-
+				<div class="mb-3">
+				  <label for="aptPopupDoctor" class="form-label">Plan</label>
+				  <select id="aptPopupDoctor" name="entry.965416898" class="form-control" required>
+					<option value="">Select Plan</option>
+					<option value="Basic">Basic</option>
+					<option value="Gold">Gold</option>
+					<option value="Premium">Premium</option>
+				  </select>
+				</div>
 			  <div class="mb-4">
 				<label for="contactDetails" class="form-label">Project details</label>
 				<textarea id="contactDetails" name="entry.10293527" class="form-control" placeholder="Tell us about your project…" required=""></textarea>
@@ -723,14 +767,6 @@
           </div>
           <p class="footer-tagline">Where your ideas go live.</p>
           <p style="font-size:.85rem;color:var(--text-muted-custom);margin-top:.75rem;line-height:1.7;">We design, develop, and deliver websites, logos, flyers and graphics that perform — with care, precision, and a passion for great digital experiences.</p>
-          <div class="footer-social d-flex gap-2" style="margin-top:1.25rem;">
-            <a href="https://www.instagram.com/isharaflow?igsi=ZjVkbHd1ZGpmZ3Rk" target="_blank" rel="noopener noreferrer" aria-label="IsharaFlow on Instagram" class="footer-social-link" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,0.06);color:var(--text-muted-custom);font-size:1.05rem;transition:all .25s ease;">
-              <i class="bi bi-instagram"></i>
-            </a>
-            <a href="https://youtube.com/@isharaflow?si=UFqUqt_NxXsmiQwz" target="_blank" rel="noopener noreferrer" aria-label="IsharaFlow on YouTube" class="footer-social-link" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,0.06);color:var(--text-muted-custom);font-size:1.05rem;transition:all .25s ease;">
-              <i class="bi bi-youtube"></i>
-            </a>
-          </div>
         </div>
         <div class="col-sm-6 col-lg-3 offset-lg-1">
           <h3 class="footer-heading">Services</h3>
@@ -790,5 +826,7 @@
 
   <script src="js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
+
+
 </body>
 </html>

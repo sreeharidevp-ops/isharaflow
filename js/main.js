@@ -290,3 +290,39 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
         );
     });
 });
+ (function () {
+      var buttons = document.querySelectorAll('.js-choose-plan');
+      var planField = document.getElementById('aptPopupDoctor');
+      var formWrap = document.querySelector('.contact-form-wrap');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var plan = btn.getAttribute('data-plan') || '';
+          var price = btn.getAttribute('data-price') || '';
+
+          // Select the matching option in the "Plan" dropdown.
+          if (planField) {
+            planField.value = plan;
+            planField.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+
+          // Also drop a friendly summary into the free-text "Interested in" field.
+          if (interestField && plan) {
+            interestField.value = plan + ' Plan' + (price ? ' (' + price + ')' : '');
+          }
+
+          // Wait for the smooth-scroll (driven by js/main.js) to land on #contact,
+          // then focus the details field and give the form a brief highlight.
+          setTimeout(function () {
+            if (formWrap) {
+              formWrap.classList.add('form-highlight');
+              setTimeout(function () { formWrap.classList.remove('form-highlight'); }, 1500);
+            }
+            var detailsField = document.getElementById('contactDetails');
+            if (detailsField) {
+              detailsField.focus({ preventScroll: true });
+            }
+          }, 550);
+        });
+      });
+    })();
