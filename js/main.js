@@ -234,6 +234,22 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
     const form = this;
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
+    const captchaError = document.getElementById('captchaError');
+
+    // ══ reCAPTCHA gate ══
+    // Blocks submission until the widget is checked. This only verifies
+    // client-side that a token exists — it is NOT sent anywhere for
+    // server-side verification, since this form has no backend of its
+    // own (it posts straight to Google Forms). Treat this as a basic
+    // bot deterrent, not airtight spam protection.
+    const captchaResponse =
+        (typeof grecaptcha !== 'undefined') ? grecaptcha.getResponse() : '';
+
+    if (!captchaResponse) {
+        if (captchaError) captchaError.classList.add('visible');
+        return;
+    }
+    if (captchaError) captchaError.classList.remove('visible');
 
     // Loading state
     submitBtn.innerHTML =
@@ -256,6 +272,7 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 
         // Clear form
         form.reset();
+        if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
 
         // Success state
         submitBtn.innerHTML =
