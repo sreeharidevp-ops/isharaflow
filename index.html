@@ -56,51 +56,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.min.css" />
+  <link rel="stylesheet" href="css/custom.css" />
+  <link rel="preload" as="image" href="img/ishara-banner-desktop.png" fetchpriority="high" />
 
-  <style>
-    .pricing-price {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 2.1rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin: 0.5rem 0 0.75rem;
-      color: var(--orange, #ff6b1a);
-    }
-    .pricing-price .pricing-currency {
-      font-size: 1.2rem;
-      font-weight: 600;
-      vertical-align: top;
-      margin-right: 2px;
-      opacity: 0.85;
-    }
-    .pricing-price-custom {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--orange, #ff6b1a);
-    }
-    .contact-form-wrap.form-highlight {
-      animation: formPulse 1.4s ease;
-    }
-    .g-recaptcha {
-      transform-origin: 0 0;
-    }
-    .captcha-error {
-      display: none;
-      margin-top: 0.6rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #ff5c5c;
-    }
-    .captcha-error.visible {
-      display: block;
-    }
-    @keyframes formPulse {
-      0%   { box-shadow: 0 0 0 0 rgba(255,107,26,0.55); }
-      70%  { box-shadow: 0 0 0 14px rgba(255,107,26,0); }
-      100% { box-shadow: 0 0 0 0 rgba(255,107,26,0); }
-    }
-  </style>
 
   <!-- ══ FIX: prevent initial-load horizontal overflow/shift caused by ══ -->
   <!-- ══ scroll-reveal transforms (.reveal / .from-left / .from-right) ══ -->
@@ -142,13 +100,7 @@
   </script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-0MKK6TTG8V"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-
-	  gtag('config', 'G-0MKK6TTG8V');
-	</script>
+	<script src="js/gtag-init.js"></script>
   <!-- Structured Data: Website -->
   <script type="application/ld+json">
   {
@@ -279,30 +231,12 @@
 
 <body>
 
-  <!-- ══ LOADER ══ -->
-  <div id="loader">
-    <div style="position:relative;display:flex;align-items:center;justify-content:center;width:250px;height:100px;">
-      <!-- Phase 1: animated loading gif -->
-      <div class="loader-icon-wrap" id="loaderIcon">
-        <div class="loader-gif-card">
-          <img class="lightmode-logo loader-gif" src="img/isharaflow.webp" alt="IsharaFlow loading" />
-		  <img class="darkmode-logo loader-gif" src="img/isharaflow-night-bg.webp" alt="IsharaFlow loading" />
-        </div>
-      </div>
-      <!-- Phase 2: logo fades in -->
-      <div class="loader-logo-wrap" id="loaderLogo">
-        <img src="img/ishara-logo-web.png" class="darkmode-logo" alt="IsharaFlow logo" />
-		<img src="img/ishara-logo.png" class="lightmode-logo" alt="IsharaFlow logo" />
-      </div>
-    </div>
-  </div>
-
   <!-- ══ NAVBAR ══ -->
   <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
     <div class="container">
 	  <a class="navbar-brand" href="#hero" aria-label="IsharaFlow Custom Website Design & Digital Solutions - Home">
-			<img src="img/ishara-logo-web.png" class="darkmode-logo" width="250" alt="IsharaFlow Custom Website Design & Digital Solutions logo" loading="lazy">
-			<img src="img/ishara-logo.png" class="lightmode-logo" width="250" alt="IsharaFlow Custom Website Design & Digital Solutions logo" loading="lazy">
+			<img src="img/ishara-logo-web.png" class="darkmode-logo" width="250" alt="IsharaFlow Custom Website Design & Digital Solutions logo" decoding="async">
+			<img src="img/ishara-logo.png" class="lightmode-logo" width="250" alt="IsharaFlow Custom Website Design & Digital Solutions logo" decoding="async">
 		</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -366,15 +300,15 @@
             <div class="hero-tilt-layer" id="heroTilt">
               <!-- Floating pink floppy -->
               <img src="img/ishara-banner-desktop-flopy-01.png"
-                   class="hero-floppy hero-floppy-pink"
+                   class="hero-floppy hero-floppy-pink" decoding="async"
                    alt="Pink floppy disk" />
               <!-- Floating orange floppy -->
               <img src="img/ishara-banner-desktop-flopy-02.png"
-                   class="hero-floppy hero-floppy-orange"
+                   class="hero-floppy hero-floppy-orange" decoding="async"
                    alt="Orange floppy disk" />
               <!-- Main computer -->
               <img src="img/ishara-banner-desktop.png"
-                   class="hero-computer"
+                   class="hero-computer" fetchpriority="high" decoding="async"
                    alt="IsharaFlow — Custom Website Design on multiple devices" />
               <!-- Ground glow -->
               <div class="hero-scene-glow"></div>
@@ -693,7 +627,7 @@
         <div class="col-lg-4 reveal reveal-delay-2">
           <div class="pricing-card featured">
             <span class="pricing-badge">Most Popular</span>
-            <h3 class="pricing-name">GOLD <i class="bi bi-star-fill" style="font-size:0.85rem;"></i></h3>
+            <h3 class="pricing-name">GOLD <i class="bi bi-star-fill icon-sm"></i></h3>
             <p class="pricing-price"><span class="pricing-currency">₹</span>24,999</p>
             <p class="pricing-audience">For growing businesses</p>
             <p class="pricing-includes">Everything in Basic, plus:</p>
@@ -784,18 +718,18 @@
           <span class="section-label">CONTACT</span>
           <h2 class="section-title">Let's bring your <span class="accent">idea to life.</span></h2>
           <div class="section-divider"></div>
-          <p style="color:var(--text-muted-custom);line-height:1.8;margin-bottom:2rem;">Tell us about your project and we'll respond within 24 hours with a personalised plan and quote.</p>
+          <p class="contact-intro">Tell us about your project and we'll respond within 24 hours with a personalised plan and quote.</p>
           <div class="contact-info-item">
             <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
-            <div><small style="font-size:.72rem;letter-spacing:2px;color:var(--orange);text-transform:uppercase;font-weight:600">CALL US</small><br/><a href="tel:+918907222751">+91 8907 222 751</a></div>
+            <div><small class="contact-label">CALL US</small><br/><a href="tel:+918907222751">+91 8907 222 751</a></div>
           </div>
           <div class="contact-info-item">
             <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
-            <div><small style="font-size:.72rem;letter-spacing:2px;color:var(--orange);text-transform:uppercase;font-weight:600">EMAIL US</small><br/><a href="mailto:isharaflow@gmail.com">isharaflow@gmail.com</a></div>
+            <div><small class="contact-label">EMAIL US</small><br/><a href="mailto:isharaflow@gmail.com">isharaflow@gmail.com</a></div>
           </div>
           <div class="contact-info-item">
-            <div class="contact-info-icon" style="background:rgba(37,211,102,0.12);color:#25D366;"><i class="bi bi-whatsapp"></i></div>
-            <div><small style="font-size:.72rem;letter-spacing:2px;color:#25D366;text-transform:uppercase;font-weight:600">WHATSAPP</small><br/><a href="https://wa.me/+918907222751" target="_blank" rel="noopener">+91 8907 222 751</a></div>
+            <div class="contact-info-icon contact-info-icon-wa"><i class="bi bi-whatsapp"></i></div>
+            <div><small class="contact-label contact-label-wa">WHATSAPP</small><br/><a href="https://wa.me/+918907222751" target="_blank" rel="noopener">+91 8907 222 751</a></div>
           </div>
         </div>
         <div class="col-lg-7 reveal from-right reveal-delay-2">
@@ -863,7 +797,7 @@
 			</div>
           </div>
           <p class="footer-tagline">Where your ideas go live.</p>
-          <p style="font-size:.85rem;color:var(--text-muted-custom);margin-top:.75rem;line-height:1.7;">We design, develop, and deliver websites, logos, flyers and graphics that perform — with care, precision, and a passion for great digital experiences.</p>
+          <p class="footer-tagline">We design, develop, and deliver websites, logos, flyers and graphics that perform — with care, precision, and a passion for great digital experiences.</p>
         </div>
         <div class="col-sm-6 col-lg-3 offset-lg-1">
           <h3 class="footer-heading">Services</h3>
@@ -894,7 +828,7 @@
           <ul class="footer-links">
             <li><a href="tel:+918907222751"><i class="bi bi-telephone me-2"></i>+91 8907 222 751</a></li>
             <li><a href="mailto:isharaflow@gmail.com"><i class="bi bi-envelope me-2"></i>isharaflow@gmail.com</a></li>
-            <li><a href="https://wa.me/+918907222751" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2" style="color:#25D366;"></i>WhatsApp Us</a></li>
+            <li><a href="https://wa.me/+918907222751" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2 text-wa"></i>WhatsApp Us</a></li>
           </ul>
         </div>
       </div>
@@ -902,7 +836,7 @@
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <p class="footer-copy mb-0">© 2026 <a href="#hero">IsharaFlow</a>. All rights reserved.</p>
         <nav aria-label="Footer navigation">
-          <ul class="footer-links d-flex gap-3 mb-0" style="flex-direction:row;">
+          <ul class="footer-links footer-links-row d-flex gap-3 mb-0">
             <li><a href="#services">Services</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -922,9 +856,9 @@
     <i class="bi bi-whatsapp"></i>
   </a>
 
-  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js" defer></script>
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 
 
 </body>

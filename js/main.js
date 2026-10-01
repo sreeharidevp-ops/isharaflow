@@ -1,29 +1,9 @@
 /* IsharaFlow — main.js
- * All page interactivity: loader, theme toggle, sticky nav, scroll-reveal,
+ * All page interactivity: theme toggle, sticky nav, scroll-reveal,
  * back-to-top, hero 3D tilt, testimonial slider, script-driven in-page
  * navigation (smooth scroll only — the URL is never modified), and the
  * contact form submit handler.
  */
-
-    // ══ LOADER: icon → logo → page ══
-    window.addEventListener('load', () => {
-      const loaderIcon = document.getElementById('loaderIcon');
-      const loaderLogo = document.getElementById('loaderLogo');
-      const loader     = document.getElementById('loader');
-
-      // After ~2.6s: fade out the gif icon
-      setTimeout(() => {
-        loaderIcon.classList.add('fade-out');
-        // Slightly after icon starts fading: fade in the logo
-        setTimeout(() => {
-          loaderLogo.classList.add('fade-in');
-          // After logo is visible for ~800ms: fade out entire loader
-          setTimeout(() => {
-            loader.classList.add('hidden');
-          }, 800);
-        }, 400);
-      }, 2600);
-    });
 
     // ══ THEME TOGGLE ══
     const themeToggle = document.getElementById('themeToggle');
